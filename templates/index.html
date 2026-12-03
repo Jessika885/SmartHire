@@ -12,46 +12,59 @@
     <p>Analyze your resume and match your skills with job requirements.</p>
 
     <form action="/" method="POST" enctype="multipart/form-data">
-
         <h2>Upload Resume</h2>
         <input type="file" name="resume" accept=".pdf" required>
 
         <h2>Job Description</h2>
-        
         <textarea name="job_description" rows="6"
-placeholder="Paste job description here...">We need a Python developer with JavaScript, React, SQL, HTML and CSS skills.</textarea>
+        placeholder="Paste job description here...">We need a Python developer with JavaScript, React, SQL, HTML and CSS skills.</textarea>
+
         <br><br>
         <button type="submit">Analyze Resume</button>
-
     </form>
 
     <p>{{ message }}</p>
 
-    {% if skills %}
+    {% if detected_skills %}
+    <div class="skills-card">
         <h2>Detected Skills</h2>
         <ul>
-            {% for skill in skills %}
+            {% for skill in detected_skills %}
                 <li>{{ skill }}</li>
             {% endfor %}
         </ul>
+    </div>
     {% endif %}
 
     {% if match_score is not none %}
-    <h2>Job Match Score</h2>
-    <h1>{{ match_score }}%</h1>
+        <h2>Job Match Score</h2>
+        <h1>{{ match_score }}%</h1>
 
-    <h2>Missing Skills</h2>
+        <div class="progress-container">
+            <div class="progress-bar" style="width: {{ match_score }}%;"></div>
+        </div>
 
-    {% if missing_skills %}
-        <ul>
-            {% for skill in missing_skills %}
-                <li>{{ skill }}</li>
-            {% endfor %}
-        </ul>
-    {% else %}
-        <p>Great! No missing skills found.</p>
+        <h2>Missing Skills</h2>
+        {% if missing_skills %}
+            <ul>
+                {% for skill in missing_skills %}
+                    <li>{{ skill }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>Great! No missing skills found.</p>
+        {% endif %}
+
+        {% if improvement_suggestions %}
+            <h2>Skill Improvement Suggestions</h2>
+            <ul>
+                {% for suggestion in improvement_suggestions %}
+                    <li>{{ suggestion }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
     {% endif %}
-{% endif %}
+
     <hr>
 
     <h2>About SmartHire</h2>
