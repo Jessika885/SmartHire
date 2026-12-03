@@ -1,10 +1,13 @@
 import os
-from flask import Flask, render_template, request
+from io import BytesIO
+
+from flask import Flask, render_template, request, send_file, session
 from werkzeug.utils import secure_filename
 from pypdf import PdfReader
+from reportlab.pdfgen import canvas
 
 app = Flask(__name__)
-
+app.secret_key = "smarthire_secret_key"
 app.config["UPLOAD_FOLDER"] = os.path.join(app.root_path, "uploads")
 app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024
 
@@ -106,7 +109,10 @@ def home():
 
             except Exception:
                 message = "Unable to read this PDF. Please try another file."
-
+    session["detected_skills"] = detected_skills
+    session["missing_skills"] = missing_skills
+    session["match_score"] = match_score
+    session["improvement_suggestions"] = improvement_suggestions
     return render_template(
         "index.html",
         message=message,
@@ -117,6 +123,67 @@ def home():
         improvement_suggestions=improvement_suggestions
     )
 
+
+
+
+@app.route("/download-report")
+def download_report():
+    detected_skills = session.get("detected_skills", [])
+    missing_skills = session.get("missing_skills", [])
+    match_score = session.get("match_score")
+    improvement_suggestions = session.get("improvement_suggestions", [])
+
+    if match_score is None:
+        return "Please analyze a resume first."
+
+    buffer = BytesIO()
+    pdf = canvas.Canvas(buffer)
+
+    pdf.setFont("Helvetica-Bold", 18)
+    pdf.drawString(50, 800, "SmartHire - Resume Analysis Report")
+
+    pdf.setFont("Helvetica", 12)
+    pdf.drawString(50, 760, "Job Match Score: " + str(match_score) + "%")
+
+    y = 720
+    pdf.setFont("Helvetica-Bold", 13)
+    pdf.drawString(50, y, "Detected Skills:")
+    y -= 25
+
+    pdf.setFont("Helvetica", 11)
+    for skill in detected_skills:
+        pdf.drawString(60, y, "- " + skill)
+        y -= 20
+
+    y -= 15
+    pdf.setFont("Helvetica-Bold", 13)
+    pdf.drawString(50, y, "Missing Skills:")
+    y -= 25
+
+    pdf.setFont("Helvetica", 11)
+    for skill in missing_skills:
+        pdf.drawString(60, y, "- " + skill)
+        y -= 20
+
+    y -= 15
+    pdf.setFont("Helvetica-Bold", 13)
+    pdf.drawString(50, y, "Improvement Suggestions:")
+    y -= 25
+
+    pdf.setFont("Helvetica", 10)
+    for suggestion in improvement_suggestions:
+        pdf.drawString(60, y, "- " + suggestion[:90])
+        y -= 20
+
+    pdf.save()
+    buffer.seek(0)
+
+    return send_file(
+        buffer,
+        as_attachment=True,
+        download_name="SmartHire_Report.pdf",
+        mimetype="application/pdf"
+    )
 
 if __name__ == "__main__":
     app.run(debug=True)
