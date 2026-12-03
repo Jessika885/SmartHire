@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SmartHire - AI Resume Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>Welcome to SmartHire!</h1>
+    <h2>AI Resume Analyzer for Students</h2>
+    <p>Analyze your resume and match your skills with job requirements.</p>
+
+    <form action="/" method="POST" enctype="multipart/form-data">
+
+        <h2>Upload Resume</h2>
+        <input type="file" name="resume" accept=".pdf" required>
+
+        <h2>Job Description</h2>
+        
+        <textarea name="job_description" rows="6"
+placeholder="Paste job description here...">We need a Python developer with JavaScript, React, SQL, HTML and CSS skills.</textarea>
+        <br><br>
+        <button type="submit">Analyze Resume</button>
+
+    </form>
+
+    <p>{{ message }}</p>
+
+    {% if skills %}
+        <h2>Detected Skills</h2>
+        <ul>
+            {% for skill in skills %}
+                <li>{{ skill }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    {% if match_score is not none %}
+    <h2>Job Match Score</h2>
+    <h1>{{ match_score }}%</h1>
+
+    <h2>Missing Skills</h2>
+
+    {% if missing_skills %}
+        <ul>
+            {% for skill in missing_skills %}
+                <li>{{ skill }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Great! No missing skills found.</p>
+    {% endif %}
+{% endif %}
+    <hr>
+
+    <h2>About SmartHire</h2>
+    <p>SmartHire is an AI-based resume analyzer designed for students.</p>
+    <p>It extracts resume information, identifies technical skills,
+    calculates a basic skill coverage score, and compares skills
+    with job descriptions.</p>
+
+    <h2>Technologies Used</h2>
+    <p>Python | Flask | HTML | CSS | PDF Processing</p>
+
+</body>
+</html>

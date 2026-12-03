@@ -1,0 +1,94 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+h1 {
+    color: #1d4ed8;
+    margin-bottom: 12px;
+}
+
+h2 {
+    color: #334155;
+    margin: 20px 0 12px;
+}
+
+p {
+    margin: 12px 0;
+    line-height: 1.6;
+}
+
+form {
+    background: white;
+    max-width: 650px;
+    margin: 25px auto;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+input[type="file"],
+textarea {
+    width: 100%;
+    padding: 13px;
+    margin-top: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+}
+
+textarea {
+    resize: vertical;
+    font-family: Arial, sans-serif;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+ul {
+    display: inline-block;
+    text-align: left;
+    background: white;
+    padding: 20px 40px;
+    border-radius: 10px;
+    margin: 15px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+pre {
+    background: white;
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: left;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+hr {
+    margin: 35px auto;
+    max-width: 800px;
+    border: 1px solid #cbd5e1;
+}
